@@ -36,8 +36,8 @@ standalone evaluation JSON file to reduce the download size.
    in place.
 
 5. Push to `main`, or run **Deploy Static Website** from **Actions**. Wait for
-   the workflow to finish successfully. It uploads the prebuilt app folder
-   and deploys it with the included GitHub Pages workflow.
+   the workflow to finish successfully. It uploads the complete static export,
+   including the root `CNAME` and the app folder, with the included workflow.
 6. Confirm `http://cameronakker.com/NYU-Law-Course-Insights/` loads. GitHub may
    take time to provision a certificate after DNS is correct. When **Enforce
    HTTPS** becomes available under **Settings → Pages**, enable it; HTTP will
@@ -71,11 +71,17 @@ The deployable folder is written to
 `generated-artifacts/nyu-course-insights-github-pages/`.
 The generated folder contains the site under
 `NYU-Law-Course-Insights/`, with its own `404.html` fallback and `.nojekyll`
-file, plus `.github/workflows/deploy_1794419306223.yml` at the export root.
-The workflow publishes the nested folder, so preserve this structure when
-adding the archive contents to the repository root. For manual hosting, copy
-the contents of `NYU-Law-Course-Insights/` to the web root. Do not open
-`index.html` through a `file://` URL.
+file, plus root fallback files, the custom-domain `CNAME`, and
+`.github/workflows/deploy-pages.yml`. The included workflow publishes
+the export root so the `NYU-Law-Course-Insights/` folder matches the configured
+base path and the `CNAME` is preserved. Keep this structure when adding the
+archive contents to a repository root. The ZIP stores these files directly at
+its root, so extract it into the repository root rather than keeping an extra
+wrapper folder.
+
+For manual hosting at the domain root, rebuild with
+`GITHUB_PAGES_BASE_PATH=/` and omit `GITHUB_PAGES_NEST_OUTPUT=true`. Do not
+open `index.html` through a `file://` URL.
 
 The build uses the evaluation-data snapshot included in the project. Searches,
 filters, sorting, rankings, and detail pages run in the browser without
