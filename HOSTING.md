@@ -1,9 +1,9 @@
 # Publish with GitHub Pages
 
 This is a static, read-only build of the NYU course-evaluations website. The
-evaluation records are bundled into the app; it needs no API server, database,
-credentials, or runtime backend. The export omits the duplicate standalone
-evaluation JSON file to reduce its size.
+evaluation records and student comments are bundled into the app; it needs no
+API server, database, credentials, or runtime backend. The export omits the
+duplicate standalone JSON files to reduce its size.
 
 ## Automatic deployment
 
@@ -41,6 +41,11 @@ The build sets asset URLs to `/NYU-Law-Course-Insights/`, while keeping
 `index.html`, assets, and the `404.html` route fallback at the artifact root.
 GitHub Pages itself supplies the repository-name path; do not put another
 `NYU-Law-Course-Insights/` directory around the built files.
+
+The frontend splits page-specific code so the home screen does not need to load
+the grade-distribution, mind-map, or comparison-chart code up front. The full
+evaluation snapshot remains in the initial static JavaScript dependency graph,
+so browsing works without a backend or separate data-file requests.
 
 ## Build the static files locally
 

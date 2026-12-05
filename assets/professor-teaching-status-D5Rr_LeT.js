@@ -1,0 +1,1 @@
+const r="2026-12-20";function n(e){const o=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(e),t=Object.fromEntries(o.map(({type:a,value:s})=>[a,s]));return`${t.year}-${t.month}-${t.day}`}function i(e=new Date){return n(e)<r}function f(e=new Date){return n(e)>r}export{i as a,f as i};
